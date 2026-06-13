@@ -25,7 +25,7 @@ If you are using `AWS Identity Center` to manage your AWS accounts, you can find
 Go to the directory of the `module/` where you will find the terraform configuration files and update the file named `version.tf` with the following content:
 ```hcl
 terraform {
-    required_version = "<= 1.5.5"
+    required_version = "= 1.5.5"
     required_providers {
         aws = {
             source  = "hashicorp/aws"
@@ -48,9 +48,11 @@ provider "aws" {
   access_key = "my-access-key"
   secret_key = "my-secret-key"
 }
+```
 
-or 
+or
 
+```hcl
 provider "aws" {
   shared_config_files      = ["/Users/tf_user/.aws/conf"]
   shared_credentials_files = ["/Users/tf_user/.aws/creds"]
@@ -83,7 +85,7 @@ Remember that bucket names must be unique across all of AWS. For example adding 
 
 We reference the bucket resource `aws_s3_bucket.terraform_guide_bucket.id` to get the ID of the S3 bucket. The `versioning_configuration` block is used to enable versioning on the S3 bucket. This is called an explicit dependency.
 
-We indicate input variables `var.bucket_name`, `versioning_status` and `var.tags` to pass the bucket name and tags to the module.
+We indicate input variables `var.bucket_name`, `var.versioning_status` and `var.tags` to pass the bucket name and tags to the module.
 
 ### Note:
 While the `versioning_configuration.status` parameter supports `Disabled`, this value is only intended for creating or importing resources that correspond to unversioned S3 buckets. Updating the value from `Enabled` or `Suspended` to `Disabled` will result in errors as the AWS S3 API does not support returning buckets to an unversioned state.
@@ -158,7 +160,7 @@ To run Terraform commands, navigate to the directory of the `root` where the ter
 
 The `root` directory contains the `main.tf` file that references the `module/` directory where the S3 bucket module is defined.
 
-Update the `main.tf` file with inputs that are avaliable in the `variables.tf` file of the module.
+Update the `main.tf` file with inputs that are available in the `variables.tf` file of the module.
 
 ```hcl
 module "my_s3_bucket" {
@@ -246,7 +248,7 @@ We can see the outputs `bucket_arn` and `bucket_id` from the module that are bei
 You have successfully created an S3 bucket with versioning enabled using Terraform.
 
 
-## 8. Change the versioning status:
+## 7. Change the versioning status:
 We now want to change the object ownership to `BucketOwnerEnforced`. Update the resource `aws_s3_bucket_ownership_controls` found in `main.tf` file in the `module/` directory with the following content: 
 ```hcl
 
@@ -303,7 +305,7 @@ bucket_id = "<your-name-for-the-bucket>"
 ```
 
 
-## 7. Destroy
+## 8. Destroy
 To destroy the resources created by Terraform, run the following command:
 ```bash
 terraform destroy
@@ -353,7 +355,7 @@ module "my_s3_bucket" {
 You can see that the source reference has been updated to point to the community module `terraform-aws-modules/s3-bucket/aws`.
 
 ### Note:
-If you want to experiment with different attributes of the module, you can if the options [here](https://github.com/terraform-aws-modules/terraform-aws-s3-bucket).
+If you want to experiment with different attributes of the module, you can find the options [here](https://github.com/terraform-aws-modules/terraform-aws-s3-bucket).
 
 ## Initialize Terraform:
 Running the following command will initialize Terraform and download the necessary providers:
